@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unidad 2 - Implementación de Servicios</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --primary: #0f172a; --accent: #10b981; --bg: #f8fafc; --text: #1e293b; --muted: #64748b; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--bg); color: var(--text); line-height: 1.8; }
+        
+        nav { background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(12px); padding: 0.8rem 2rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e2e8f0; position: sticky; top: 0; z-index: 100; }
+        .nav-links { display: flex; gap: 2rem; list-style: none; align-items: center; }
+        .nav-links a { text-decoration: none; color: var(--muted); font-weight: 600; font-size: 0.95rem; transition: 0.3s; }
+        .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+        
+        .profile-link { display: flex; align-items: center; cursor: pointer; text-decoration: none; }
+        .mini-photo { width: 42px; height: 42px; border-radius: 50%; border: 2px solid white; overflow: hidden; background: #e2e8f0; margin-left: -15px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .mini-photo:first-child { margin-left: 0; }
+        .mini-photo img { width: 100%; height: 100%; object-fit: cover; }
+
+        .container { max-width: 900px; margin: 3rem auto; padding: 0 1.5rem; }
+        .card { background: white; padding: 4rem 3rem; border-radius: 32px; border: 1px solid #e2e8f0; margin-bottom: 3rem; box-shadow: 0 4px 20px rgba(0,0,0,0.02); }
+        
+        .topic-tag { background: #f0fdf4; color: var(--accent); padding: 0.4rem 1rem; border-radius: 8px; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; margin-bottom: 1.5rem; display: inline-block; }
+        
+        h1 { font-size: 2.8rem; font-weight: 800; color: var(--primary); margin-bottom: 1rem; letter-spacing: -0.05em; }
+        h2 { font-size: 2rem; color: var(--primary); margin-bottom: 1.5rem; letter-spacing: -0.02em; }
+        h3 { font-size: 1.4rem; margin: 2rem 0 1rem; color: var(--accent); font-weight: 700; }
+        
+        .info-box { background: #f8fafc; padding: 2rem; border-radius: 20px; border: 1px solid #e2e8f0; margin: 1.5rem 0; }
+        .info-box strong { color: var(--primary); display: block; margin-bottom: 0.5rem; font-size: 1.1rem; }
+
+        .concept-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin: 2rem 0; }
+        .concept-item { border: 1px solid #e2e8f0; padding: 1.5rem; border-radius: 16px; transition: 0.3s; }
+        .concept-item:hover { border-color: var(--accent); transform: translateY(-5px); }
+        .concept-item i { font-size: 1.5rem; color: var(--accent); margin-bottom: 1rem; display: block; }
+
+        footer { text-align: center; padding: 5rem 2rem; border-top: 1px solid #e2e8f0; color: var(--muted); font-size: 0.95rem; background: white; }
+        footer strong { color: var(--primary); }
+
+        .highlight { color: var(--accent); font-weight: 700; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div style="font-weight: 800; color: var(--primary); font-size: 1.2rem;">UTC PORTAFOLIO</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="unidades.html">Unidades</a></li>
+            <li><a href="unidad1.html">Unidad 1</a></li>
+            <li><a href="unidad2.html" class="active">Unidad 2</a></li>
+            <a href="perfiles.html" class="profile-link">
+                <div class="mini-photo"><img src="src/Osler.jpeg" alt="Foto Osler"></div>
+                <div class="mini-photo"><img src="src/Alejandro.jpeg" alt="Foto Alejandro"></div>
+            </a>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <header style="margin-bottom: 4rem;">
+            <span class="topic-tag">Implementación</span>
+            <h1>Unidad 2: Integración de Servicios Modernos</h1>
+            <p style="font-size: 1.2rem; color: var(--muted);">Explorando las herramientas que dan vida a las aplicaciones de hoy.</p>
+        </header>
+
+        <div class="card">
+            <div class="topic-tag">Ubicación</div>
+            <h2>1. Geolocalización</h2>
+            <p>¿Alguna vez te has preguntado cómo sabe tu celular exactamente dónde estás para pedir un Uber o comida? Eso es la <span class="highlight">Geolocalización</span>. Es la capacidad de obtener la ubicación geográfica real de un dispositivo mediante señales digitales.</p>
+            
+            <div class="concept-grid">
+                <div class="concept-item">
+                    <i class="fas fa-satellite"></i>
+                    <strong>GPS</strong>
+                    Usa satélites para dar una ubicación exacta en cualquier parte del mundo.
+                </div>
+                <div class="concept-item">
+                    <i class="fas fa-wifi"></i>
+                    <strong>Wi-Fi e IP</strong>
+                    Estima tu posición basándose en las redes de internet cercanas a ti.
+                </div>
+            </div>
+            <p>En el desarrollo web, usamos APIs (como Google Maps) para que nuestras aplicaciones "entiendan" mapas y rutas.</p>
+        </div>
+
+        <div class="card">
+            <div class="topic-tag">Conectividad</div>
+            <h2>2. Redes Sociales</h2>
+            <p>Más allá de publicar fotos, en el desarrollo web las redes sociales son <span class="highlight">nodos de conectividad</span>. Permiten que los usuarios interactúen y compartan información entre diferentes plataformas de forma instantánea.</p>
+            
+            <div class="info-box">
+                <strong>¿Por qué son importantes en una Web?</strong>
+                <ul>
+                    <li>Permiten el registro rápido (Login con Facebook/Google).</li>
+                    <li>Facilitan que el contenido se vuelva viral.</li>
+                    <li>Permiten el análisis de tendencias y gustos del usuario mediante APIs.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="topic-tag">Almacenamiento</div>
+            <h2>3. Bases de Datos</h2>
+            <p>Si una aplicación web fuera un restaurante, la <span class="highlight">Base de Datos</span> sería la despensa. Es el lugar organizado donde guardamos toda la información: usuarios, contraseñas, productos y pedidos.</p>
+            
+            <div class="concept-grid">
+                <div class="concept-item">
+                    <i class="fas fa-table"></i>
+                    <strong>Relacionales (SQL)</strong>
+                    Como una hoja de Excel. Todo está en tablas ordenadas con filas y columnas (Ej. MySQL).
+                </div>
+                <div class="concept-item">
+                    <i class="fas fa-file-alt"></i>
+                    <strong>No Relacionales (NoSQL)</strong>
+                    Como una carpeta de documentos. Son flexibles y rápidas para datos masivos (Ej. MongoDB).
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="topic-tag">Ecosistema</div>
+            <h2>4. Plataformas On-Line</h2>
+            <p>Son entornos virtuales que permiten realizar múltiples tareas en un solo lugar. No son simples páginas, sino <span class="highlight">ecosistemas de servicios</span>.</p>
+            <div class="feature-grid" style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem;">
+                <div class="info-box" style="flex: 1; min-width: 200px;">
+                    <strong>E-Commerce</strong>
+                    Tiendas como Amazon o Shopify donde el servicio principal es la transacción.
+                </div>
+                <div class="info-box" style="flex: 1; min-width: 200px;">
+                    <strong>E-Learning</strong>
+                    Plataformas educativas como Moodle donde se gestiona el aprendizaje.
+                </div>
+            </div>
+        </div>
+
+        <div class="card" style="margin-bottom: 0;">
+            <div class="topic-tag">Multimedia</div>
+            <h2>5. Plataformas Streaming</h2>
+            <p>El <span class="highlight">Streaming</span> es la distribución de datos (video o audio) de forma continua. A diferencia de una descarga normal, no tienes que esperar a que baje todo el archivo para empezar a verlo.</p>
+            
+            <div class="info-box">
+                <strong>¿Cómo funciona técnicamente?</strong>
+                <p>El servidor envía el contenido en pequeños paquetes de datos. Tu navegador los recibe, los pone en orden y los reproduce mientras sigue recibiendo los siguientes. Esto requiere redes de alta velocidad y servidores muy potentes llamados CDNs.</p>
+            </div>
+            <p><em>Ejemplos: Netflix, Spotify, YouTube y Twitch.</em></p>
+        </div>
+    </div>
+
+    <footer>
+        <p><strong>Integrantes:</strong> Osler René Castillo Estrada & Alejandro Candia Hernández</p>
+        <p style="margin-top: 10px;">Universidad Tecnológica de Coahuila | Ingeniería en Desarrollo de Software | 2026</p>
+    </footer>
+
+</body>
+</html>

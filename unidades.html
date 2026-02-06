@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unidades - Portafolio UTC</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --primary: #0f172a; --accent: #10b981; --bg: #f8fafc; --text: #1e293b; --muted: #64748b; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+        
+        nav { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(12px); padding: 0.8rem 2rem; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; border-bottom: 1px solid #e2e8f0; }
+        .nav-links { display: flex; gap: 2rem; list-style: none; align-items: center; }
+        .nav-links a { text-decoration: none; color: var(--muted); font-weight: 600; font-size: 0.95rem; transition: 0.3s; }
+        .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+        
+        .profile-link { display: flex; align-items: center; cursor: pointer; padding: 4px; border-radius: 50px; transition: 0.3s; text-decoration: none; }
+        .profile-link:hover { background: #f1f5f9; }
+        .mini-photo { width: 40px; height: 40px; border-radius: 50%; border: 2px solid white; overflow: hidden; background: #e2e8f0; margin-left: -12px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .mini-photo:first-child { margin-left: 0; }
+        .mini-photo img { width: 100%; height: 100%; object-fit: cover; }
+
+        .container { max-width: 1100px; margin: 4rem auto; padding: 0 1.5rem; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
+        
+        .unit-card { background: white; padding: 2.5rem; border-radius: 24px; border: 1px solid #e2e8f0; transition: all 0.3s ease; text-decoration: none; color: inherit; display: flex; flex-direction: column; }
+        .unit-card:hover { transform: translateY(-10px); border-color: var(--accent); box-shadow: 0 20px 25px -5px rgba(0,0,0,0.05); }
+        .unit-icon { width: 50px; height: 50px; background: #f0fdf4; color: var(--accent); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 1.5rem; }
+        .unit-card h3 { font-size: 1.25rem; margin-bottom: 0.75rem; color: var(--primary); }
+        .unit-card p { font-size: 0.9rem; color: var(--muted); }
+        
+        .status-badge { background: #f1f5f9; color: var(--muted); padding: 0.2rem 0.6rem; border-radius: 6px; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; margin-bottom: 0.8rem; align-self: flex-start; }
+        .status-active { background: #e8f5e9; color: #2e7d32; }
+
+        footer { text-align: center; padding: 4rem; border-top: 1px solid #e2e8f0; color: var(--muted); font-size: 0.95rem; }
+    </style>
+</head>
+<body>
+    <nav>
+        <div style="font-weight: 800; color: var(--primary); font-size: 1.2rem;">UTC PORTAFOLIO</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="unidades.html" class="active">Unidades</a></li>
+            <li><a href="unidad1.html">Unidad 1</a></li>
+            <li><a href="unidad2.html" class="active">Unidad 2</a></li>
+            <a href="perfiles.html" class="profile-link">
+                <div class="mini-photo"><img src="src/Osler.jpeg" alt="Foto Osler"></div>
+                <div class="mini-photo"><img src="src/Alejandro.jpeg" alt="Foto Alejandro"></div>
+            </a>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <h1 style="margin-bottom: 3rem; font-size: 2.5rem; letter-spacing: -0.05em;">Unidades Académicas</h1>
+        <div class="grid">
+            <a href="unidad1.html" class="unit-card">
+                <span class="status-badge status-active">Disponible</span>
+                <div class="unit-icon"><i class="fas fa-book-open"></i></div>
+                <h3>Unidad 1</h3>
+                <p>Introducción al Desarrollo Web Orientado a Servicios y Fundamentos de SOA.</p>
+            </a>
+        <div class="grid">
+            <a href="unidad2.html" class="unit-card">
+                <span class="status-badge status-active">Disponible</span>
+                <div class="unit-icon"><i class="fas fa-book-open"></i></div>
+                <h3>Unidad 2</h3>
+                <p>Implementación de Interfaz de Programación de Aplicaciones (API).</p>
+            </a>
+            <div class="unit-card" style="opacity: 0.6; cursor: not-allowed;">
+                <span class="status-badge">Próximamente</span>
+                <div class="unit-icon"><i class="fas fa-code"></i></div>
+                <h3>Unidad 3</h3>
+                <p>Desarrollo de una Interfaz de Programación de Aplicaciones (API).</p>
+            </div>
+            <div class="unit-card" style="opacity: 0.6; cursor: not-allowed;">
+                <span class="status-badge">Próximamente</span>
+                <div class="unit-icon"><i class="fas fa-server"></i></div>
+                <h3>Unidad 4</h3>
+                <p>Implementación Final y Despliegue.</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p><strong>Integrantes:</strong> Osler René Castillo Estrada & Alejandro Candia Hernández</p>
+        <p style="margin-top: 5px;">Universidad Tecnológica de Coahuila | 2026</p>
+    </footer>
+</body>
+</html>

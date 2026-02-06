@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unidad 1 - Contenido Técnico</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --primary: #0f172a; --accent: #10b981; --bg: #f8fafc; --text: #1e293b; --muted: #64748b; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+        
+        nav { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(12px); padding: 0.8rem 2rem; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; border-bottom: 1px solid #e2e8f0; }
+        .nav-links { display: flex; gap: 2rem; list-style: none; align-items: center; }
+        .nav-links a { text-decoration: none; color: var(--muted); font-weight: 600; transition: 0.3s; }
+        .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+        
+        .profile-link { display: flex; align-items: center; cursor: pointer; text-decoration: none; }
+        .mini-photo { width: 40px; height: 40px; border-radius: 50%; border: 2px solid white; overflow: hidden; background: #e2e8f0; margin-left: -12px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .mini-photo:first-child { margin-left: 0; }
+        .mini-photo img { width: 100%; height: 100%; object-fit: cover; }
+
+        .container { max-width: 900px; margin: 4rem auto; padding: 0 1.5rem; }
+        .card { background: white; padding: 3.5rem; border-radius: 32px; border: 1px solid #e2e8f0; margin-bottom: 2.5rem; box-shadow: 0 4px 6px rgba(0,0,0,0.02); }
+        .topic-tag { background: #f0fdf4; color: var(--accent); padding: 0.4rem 1rem; border-radius: 8px; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; margin-bottom: 1.5rem; display: inline-block; }
+        
+        h2 { font-size: 2rem; color: var(--primary); margin-bottom: 1.5rem; letter-spacing: -0.02em; }
+        h3 { font-size: 1.3rem; margin: 2.5rem 0 1.2rem; color: var(--primary); }
+        
+        .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; margin: 2rem 0; }
+        .feature-box { background: #f8fafc; padding: 1.8rem; border-radius: 16px; border: 1px solid #e2e8f0; }
+        .feature-box i { color: var(--accent); font-size: 1.5rem; margin-bottom: 1rem; }
+
+        .table-wrapper { overflow-x: auto; margin: 2rem 0; border-radius: 16px; border: 1px solid #e2e8f0; }
+        table { width: 100%; border-collapse: collapse; }
+        th { background: #f8fafc; padding: 1.2rem; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: var(--muted); }
+        td { padding: 1.2rem; border-top: 1px solid #f1f5f9; font-size: 0.95rem; }
+
+        .image-container { background: #f1f5f9; border-radius: 16px; padding: 2rem; text-align: center; margin: 2rem 0; border: 2px dashed #e2e8f0; }
+
+        footer { text-align: center; padding: 4rem; border-top: 1px solid #e2e8f0; color: var(--muted); font-size: 0.95rem; }
+    </style>
+</head>
+<body>
+    <nav>
+        <div style="font-weight: 800; color: var(--primary); font-size: 1.2rem;">UTC PORTAFOLIO</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="unidades.html">Unidades</a></li>
+            <li><a href="unidad1.html" class="active">Unidad 1</a></li>
+            <li><a href="unidad2.html" class="active">Unidad 2</a></li>
+            <a href="perfiles.html" class="profile-link">
+                <div class="mini-photo"><img src="src/Osler.jpeg" alt="Foto Osler"></div>
+                <div class="mini-photo"><img src="src/Alejandro.jpeg" alt="Foto Alejandro"></div>
+            </a>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <div class="card">
+            <span class="topic-tag">Paradigma Técnico</span>
+            <h2>Desarrollo Web Orientado a Servicios</h2>
+            <p>Este paradigma transforma la manera en que construimos software, pasando de aplicaciones monolíticas a sistemas basados en componentes independientes y distribuidos.</p>
+            
+            <div class="image-container">
+                
+
+            <img src="src/modelos-servicios-cloud-iaas-paas-saas-stackscale.jpg" heigh="400px" width="500px">
+
+                <p style="font-size: 0.8rem; margin-top: 10px; color: var(--muted);">Esquema de niveles de servicio en la nube</p>
+            </div>
+
+            <div class="feature-grid">
+                <div class="feature-box">
+                    <i class="fas fa-server"></i>
+                    <strong>IaaS</strong>
+                    <p>Infraestructura base como redes y servidores virtuales bajo demanda.</p>
+                </div>
+                <div class="feature-box">
+                    <i class="fas fa-layer-group"></i>
+                    <strong>PaaS</strong>
+                    <p>Entornos de desarrollo listos para desplegar código sin gestionar hardware.</p>
+                </div>
+                <div class="feature-box">
+                    <i class="fas fa-cloud"></i>
+                    <strong>SaaS</strong>
+                    <p>Aplicaciones finales que el usuario consume directamente vía navegador.</p>
+                </div>
+            </div>
+
+            <h3>Aplicaciones Web Híbridas (Mashup)</h3>
+            <p>Se definen como aplicaciones que integran contenido de múltiples fuentes para crear un nuevo servicio enriquecido. Son fundamentales en la interoperabilidad moderna.</p>
+        </div>
+
+        <div class="card">
+            <span class="topic-tag">Arquitectura</span>
+            <h2>Arquitectura Orientada a Servicios (SOA)</h2>
+            <p>SOA es un modelo de diseño que permite la creación de servicios autónomos, reutilizables e interoperables mediante contratos de comunicación estandarizados.</p>
+            
+            <div class="image-container">
+                
+                <img src="src/soa.png" alt="" heigh="300px" width="500px">
+            </div>
+
+            <h3>Principios de Diseño:</h3>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr><th>Principio</th><th>Descripción</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>Bajo Acoplamiento</strong></td><td>Los servicios mantienen una independencia mínima entre sí.</td></tr>
+                        <tr><td><strong>Abstracción</strong></td><td>La lógica compleja se oculta detrás de interfaces simples.</td></tr>
+                        <tr><td><strong>Sin Estado</strong></td><td>Los servicios no retienen información de sesión para mayor escalabilidad.</td></tr>
+                        <tr><td><strong>Reusabilidad</strong></td><td>Cada componente está diseñado para ser usado en múltiples sistemas.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Estándares de Intercomunicación</h3>
+            <p>Para lograr la interoperabilidad entre diferentes plataformas, SOA se apoya en estándares como <strong>XML, SOAP, WSDL, UDDI y REST</strong>, permitiendo que sistemas heterogéneos hablen el mismo lenguaje técnico.</p>
+        </div>
+    </div>
+
+    <footer>
+        <p><strong>Integrantes:</strong> Osler René Castillo Estrada & Alejandro Candia Hernández</p>
+        <p style="margin-top: 5px;">Materia: Desarrollo Web Orientado a Servicios | 2026</p>
+    </footer>
+</body>
+</html>

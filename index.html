@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio - Portafolio UTC</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { 
+            --primary: #0f172a; 
+            --accent: #10b981; 
+            --bg: #f8fafc; 
+            --text: #1e293b; 
+            --muted: #64748b; 
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background: var(--bg); 
+            color: var(--text); 
+            line-height: 1.7; 
+        }
+        
+        /* Navbar con Círculos de Perfil que enlazan a perfiles.html */
+        nav { 
+            background: rgba(255, 255, 255, 0.8); 
+            backdrop-filter: blur(12px); 
+            padding: 0.8rem 2rem; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            position: sticky; 
+            top: 0; 
+            z-index: 100; 
+            border-bottom: 1px solid #e2e8f0; 
+        }
+
+        .nav-links { display: flex; gap: 2rem; list-style: none; align-items: center; }
+        .nav-links a { 
+            text-decoration: none; 
+            color: var(--muted); 
+            font-weight: 600; 
+            font-size: 0.95rem; 
+            transition: 0.3s; 
+        }
+        .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+        
+        .profile-link { 
+            display: flex; 
+            align-items: center; 
+            cursor: pointer; 
+            padding: 4px; 
+            border-radius: 50px; 
+            transition: 0.3s; 
+            text-decoration: none;
+        }
+        .profile-link:hover { background: #f1f5f9; }
+
+        .mini-photo { 
+            width: 40px; 
+            height: 40px; 
+            border-radius: 50%; 
+            border: 2px solid white; 
+            overflow: hidden; 
+            background: #e2e8f0; 
+            margin-left: -12px; 
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1); 
+        }
+        .mini-photo:first-child { margin-left: 0; }
+        .mini-photo img { width: 100%; height: 100%; object-fit: cover; }
+
+        .hero { 
+            height: 50vh; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: center; 
+            align-items: center; 
+            text-align: center; 
+            padding: 0 1rem; 
+            background: linear-gradient(180deg, #fff 0%, #f8fafc 100%);
+        }
+        .hero h1 { 
+            font-size: 3.5rem; 
+            font-weight: 800; 
+            color: var(--primary); 
+            letter-spacing: -0.05em; 
+            margin-bottom: 0.5rem;
+        }
+        .hero p { color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; }
+
+        .container { max-width: 1000px; margin: -40px auto 4rem; padding: 0 1.5rem; }
+        .welcome-card { 
+            background: white; 
+            border-radius: 32px; 
+            padding: 4rem; 
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.05); 
+            border: 1px solid #f1f5f9; 
+        }
+        .welcome-card h2 { font-size: 2.2rem; margin-bottom: 1.5rem; color: var(--primary); letter-spacing: -0.02em; }
+        .welcome-card p { font-size: 1.15rem; color: var(--muted); margin-bottom: 2.5rem; }
+
+        .info-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+            gap: 2.5rem; 
+            border-top: 1px solid #f1f5f9; 
+            padding-top: 2.5rem;
+        }
+        .info-box i { color: var(--accent); font-size: 1.8rem; margin-bottom: 1rem; }
+        .info-box h3 { font-size: 1.3rem; margin-bottom: 0.8rem; color: var(--primary); }
+        .info-box p { font-size: 1rem; margin-bottom: 0; }
+
+        /* Footer */
+        footer { 
+            text-align: center; 
+            padding: 5rem 2rem; 
+            border-top: 1px solid #e2e8f0; 
+            background: white;
+            color: var(--muted); 
+            font-size: 0.95rem; 
+        }
+        footer strong { color: var(--primary); }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .welcome-card { padding: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div style="font-weight: 800; color: var(--primary); font-size: 1.2rem;">UTC PORTAFOLIO</div>
+        <ul class="nav-links">
+            <li><a href="index.html" class="active">Inicio</a></li>
+            <li><a href="unidades.html">Unidades</a></li>
+            <li><a href="unidad1.html">Unidad 1</a></li>
+            <li><a href="unidad2.html" class="active">Unidad 2</a></li>
+            <a href="perfiles.html" class="profile-link" title="Ver Perfiles del Equipo">
+                <div class="mini-photo"><img src="src/Osler.jpeg" alt="Foto Osler"></div>
+                <div class="mini-photo"><img src="src/Alejandro.jpeg" alt="Foto Alejandro"></div>
+            </a>
+        </ul>
+    </nav>
+
+    <header class="hero">
+        <p>Enero – Abril del 2026</p>
+        <h1>Portafolio Digital</h1>
+    </header>
+
+    <div class="container">
+        <div class="welcome-card">
+            <h2>Bienvenida</h2>
+            <p>Este portafolio presenta las evidencias del desarrollo de una aplicación web orientada a servicios, aplicando conceptos de arquitectura SOA y uso de APIs. El propósito fundamental es documentar el proceso de aprendizaje y el diseño de sistemas escalables y modernos.</p>
+            
+            <div class="info-grid">
+                <div class="info-box">
+                    <i class="fas fa-bullseye"></i>
+                    <h3>Objetivo del Proyecto</h3>
+                    <p>Diseñar y desarrollar una aplicación web funcional que sirva como evidencia técnica, aplicando buenas prácticas de diseño y desarrollo orientado a servicios.</p>
+                </div>
+                <div class="info-box">
+                    <i class="fas fa-lightbulb"></i>
+                    <h3>Contenido Académico</h3>
+                    <p>Explora los fundamentos del paradigma orientado a servicios, la identificación de servicios en la nube y la implementación de arquitecturas de software híbridas.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p><strong>Integrantes:</strong> Osler René Castillo Estrada & Alejandro Candia Hernández</p>
+        <p style="margin-top: 8px;">Universidad Tecnológica de Coahuila | Ingeniería en Desarrollo de Software | 2026</p>
+    </footer>
+
+</body>
+</html>
